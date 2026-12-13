@@ -1,6 +1,26 @@
 return {
   {
     "stevearc/conform.nvim",
+    dependencies = {
+      -- Mason
+      {
+        "mason-org/mason.nvim",
+        opts = {},
+      },
+
+      -- Mason tool installer
+      {
+        "WhoIsSethDaniel/mason-tool-installer.nvim",
+        opts = {
+          ensure_installed = {
+            "clang-format",
+            "prettierd",
+            "ruff",
+            "stylua",
+          },
+        },
+      },
+    },
     event = { "BufNewFile", "BufReadPre", "BufWritePre" },
     cmd = { "ConformInfo" },
     keys = {
@@ -15,11 +35,15 @@ return {
     },
     opts = {
       formatters_by_ft = {
-        lua = { "stylua" },
-        cpp = { "clang-format" },
         c = { "clang-format" },
+        cpp = { "clang-format" },
+        css = { "prettierd" },
+        html = { "prettierd" },
+        javascript = { "prettierd" },
         json = { "prettierd" },
+        lua = { "stylua" },
         python = { "ruff_format" },
+        yaml = { "prettierd" },
       },
       format_on_save = {
         timeout_ms = 500,

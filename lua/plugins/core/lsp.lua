@@ -28,13 +28,11 @@ return {
         opts = {
           ensure_installed = {
             "clangd",
-            "clang-format",
             "debugpy",
+            "html-lsp",
             "lua-language-server",
-            "prettierd",
             "pyright",
             "ruff",
-            "stylua",
           },
         },
       },
@@ -120,12 +118,18 @@ return {
       -- Returns MATLAB's root dir if `matlab` is on PATH and version >= min, else nil
       local function find_matlab(min)
         local exe = vim.fn.exepath("matlab")
-        if exe == "" then return end
+        if exe == "" then
+          return
+        end
         local real = vim.uv.fs_realpath(exe) -- resolve symlinks (Linux/macOS)
-        if not real then return end
+        if not real then
+          return
+        end
         local root = vim.fs.dirname(vim.fs.dirname(real)) -- <root>/bin/matlab -> <root>
         local f = io.open(root .. "/VersionInfo.xml")
-        if not f then return end
+        if not f then
+          return
+        end
         local major, minor = f:read("*a"):match("<version>(%d+)%.(%d+)")
         f:close()
         if major and vim.version.ge({ tonumber(major), tonumber(minor), 0 }, min) then
@@ -139,7 +143,7 @@ return {
       end
 
       -- Enable LSPs
-      vim.lsp.enable({ "lua_ls", "pyright", "ruff", "clangd" })
+      vim.lsp.enable({ "clangd", "lua_ls", "pyright", "ruff" })
 
       -- Keybind for diagnostic details
       vim.keymap.set("n", "<leader>e", function()
